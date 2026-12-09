@@ -55,3 +55,9 @@
     transform: rotate(360deg);
   }
 }
+
+a 
+{
+  overflow-wrap: anywhere; /* Best for Flexbox/Grid containers */
+  word-wrap: break-word;   /* Fallback for older browsers */
+}

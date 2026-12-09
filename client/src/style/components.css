@@ -14,7 +14,7 @@
 #cboProjection1,
 #cboProjection2
 {
-  min-width: 200px;
+  min-width: 125px;
   width: 50%;
   /* So that the drop down covers any component, like text fields, below it. */
   z-index: 10;
