@@ -56,8 +56,8 @@
   }
 }
 
-a 
+a
 {
   overflow-wrap: anywhere; /* Best for Flexbox/Grid containers */
-  word-wrap: break-word;   /* Fallback for older browsers */
+  word-wrap: break-word; /* Fallback for older browsers */
 }

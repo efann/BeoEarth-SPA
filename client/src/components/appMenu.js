@@ -13,11 +13,24 @@ import '../style/appMenu.css';
 export default function AppMenu()
 {
   const [isOpen, setOpen] = useState(false);
+  const [isMobile, setIsMobile] = useState(window.innerWidth < 1000);
+
+  useEffect(() =>
+  {
+    const handleResize = () => setIsMobile(window.innerWidth < 768);
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   return (
     <nav className="hamburger-wrapper">
       {/* Animated Hamburger Icon */}
-      <Hamburger toggled={isOpen} toggle={setOpen} size={32} duration={0.4} rounded/>
+      <Hamburger
+        toggled={isOpen}
+        toggle={setOpen}
+        size={isMobile ? 24 : 32} // 24px on mobile, 32px on desktop
+        duration={0.4} rounded
+      />
 
       {/* Dropdown / Drawer Menu */}
       {isOpen && (
