@@ -31,44 +31,11 @@
   list-style-type: none;
 }
 
-/*
-.hamburger-wrapper .dropdown-menu
+@media (max-width: 1000px)
 {
-  position: fixed;
-  !*
-    One less than the burger button so that it will slide up & down behind the button.
-  *!
-  z-index: 9;
-
-  list-style-type: none;
-
-  width: 175px;
-  padding: 7px;
-  margin: 0;
-  right: 18px;
-  top: 48px;
-  border: 1px groove teal;
-  height: 100px;
-  background: whitesmoke;
-
-  !*
-    height + padding + border + top
-    100 + 14 + 2 + 48
-  *!
-  transform: translateY(-164px);
-  transition: transform .5s ease-in-out 0s;
-  box-shadow: inset 0 1px 0 rgb(255 255 255);
+  .hamburger-wrapper
+  {
+    transform: scale(0.8); /* Shrinks the visual icon by 20% on mobile */
+    transform-origin: center;
+  }
 }
-
-.hamburger-wrapper .dropdown-menu.isActive
-{
-  transform: translateY(0px);
-}
-
-.hamburger-wrapper .dropdown-menu .activeLink
-{
-  font-style: italic;
-  font-weight: bold;
-  color: black;
-}
-*/

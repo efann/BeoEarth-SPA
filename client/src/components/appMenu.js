@@ -6,21 +6,13 @@
  *
  */
 
-import React, {useEffect, useState} from 'react';
+import React, {useState} from 'react';
 import {Divide as Hamburger} from 'hamburger-react';
 import '../style/appMenu.css';
 
 export default function AppMenu()
 {
   const [isOpen, setOpen] = useState(false);
-  const [isMobile, setIsMobile] = useState(window.innerWidth < 1000);
-
-  useEffect(() =>
-  {
-    const handleResize = () => setIsMobile(window.innerWidth < 768);
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
 
   return (
     <nav className="hamburger-wrapper">
@@ -28,7 +20,7 @@ export default function AppMenu()
       <Hamburger
         toggled={isOpen}
         toggle={setOpen}
-        size={isMobile ? 24 : 32} // 24px on mobile, 32px on desktop
+        size={32}
         duration={0.4} rounded
       />
 
