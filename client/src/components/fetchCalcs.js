@@ -1,12 +1,12 @@
 /*
  * BeoEarth SPA
- * Copyright(c) 2009-2021, Beowurks
+ * Copyright(c) 2009-2026, Beowurks
  * Original Author: Eddie Fann
  * License: Eclipse Public License - v 2.0 (https://www.eclipse.org/org/documents/epl-2.0/EPL-2.0.html)
  *
  */
 
-import Grid from '@material-ui/core/Grid';
+import Grid2 from '@mui/material/Grid2';
 import React from 'react';
 import {CSSTransition} from 'react-transition-group';
 
@@ -125,8 +125,13 @@ class FetchCalcs extends React.Component
 
   // ---------------------------------------------------------------------------------------------------------------------
   // Pretty cool. options get reset after componentDidMount with react-select
+  // From https://dev.to/cyberpusa/fix-finddomnode-is-not-a-function-with-react-transition-group-on-react-19-3aif
+  // findDOMNode error fix
+
   render()
   {
+    const loNodeRef = React.createRef(null);
+
     if (this.state.isLoaded)
     {
       if (this.state.error)
@@ -145,42 +150,43 @@ class FetchCalcs extends React.Component
                 in={true}
                 timeout={100}
                 classNames="fetchcalc-list-transition"
+                nodeRef={loNodeRef}
                 unmountOnExit
                 appear
               >
                 <div className="App-intro">
-                  <Grid container>
-                    <Grid item xs={12}>
+                  <Grid2 container>
+                    <Grid2 size={12}>
                       <strong>Projection:&nbsp;</strong>
                       <GenerateLink TextPrefix={this.state.ProjectionText}
                                     URL={this.state.ProjectionURL}
                                     URL_Type={Utils.URL_TYPES.REGULAR}/>
-                    </Grid>
-                    <Grid item xs={6}>
+                    </Grid2>
+                    <Grid2 size={6}>
                       <strong>Latitude (Y)</strong>
-                    </Grid>
-                    <Grid item xs={6}>
+                    </Grid2>
+                    <Grid2 size={6}>
                       <strong>Longitude (X)</strong>
-                    </Grid>
-                    <Grid item xs={6}>
+                    </Grid2>
+                    <Grid2 size={6}>
                       {this.state.Y}
-                    </Grid>
-                    <Grid item xs={6}>
+                    </Grid2>
+                    <Grid2 size={6}>
                       {this.state.X}
-                    </Grid>
-                    <Grid item xs={6}>
+                    </Grid2>
+                    <Grid2 size={6}>
                       {this.state.YDirection}
-                    </Grid>
-                    <Grid item xs={6}>
+                    </Grid2>
+                    <Grid2 size={6}>
                       {this.state.XDirection}
-                    </Grid>
-                    <Grid item xs={6}>
+                    </Grid2>
+                    <Grid2 size={6}>
                       {this.state.YMinutes}
-                    </Grid>
-                    <Grid item xs={6}>
+                    </Grid2>
+                    <Grid2 size={6}>
                       {this.state.XMinutes}
-                    </Grid>
-                  </Grid>
+                    </Grid2>
+                  </Grid2>
 
                 </div>
               </CSSTransition>
@@ -195,46 +201,47 @@ class FetchCalcs extends React.Component
                 in={true}
                 timeout={100}
                 classNames="fetchcalc-list-transition"
+                nodeRef={loNodeRef}
                 unmountOnExit
                 appear
               >
                 <div className="App-intro">
-                  <Grid container>
-                    <Grid item xs={3}>
+                  <Grid2 container>
+                    <Grid2 size={3}>
                       <strong>Projection:</strong>
-                    </Grid>
-                    <Grid item xs={9}>
+                    </Grid2>
+                    <Grid2 size={9}>
                       <GenerateLink TextPrefix={this.state.ProjectionText}
                                     URL={this.state.ProjectionURL}
                                     URL_Type={Utils.URL_TYPES.REGULAR}/>
-                    </Grid>
-                    <Grid item xs={3}>
+                    </Grid2>
+                    <Grid2 size={3}>
                       <GenerateLink TextPrefix={this.state.SRID_Text + ':'}
                                     URL={this.state.SRID_URL}
                                     URL_Type={Utils.URL_TYPES.REGULAR}/>
-                    </Grid>
-                    <Grid item xs={9}>
+                    </Grid2>
+                    <Grid2 size={9}>
                       {this.state.SRID}
-                    </Grid>
-                    <Grid item xs={3}>
+                    </Grid2>
+                    <Grid2 size={3}>
                       <strong>Zone:</strong>
-                    </Grid>
-                    <Grid item xs={9}>
+                    </Grid2>
+                    <Grid2 size={9}>
                       {this.state.Zone}
-                    </Grid>
-                    <Grid item xs={3}>
+                    </Grid2>
+                    <Grid2 size={3}>
                       <strong>Easting:</strong>
-                    </Grid>
-                    <Grid item xs={9}>
+                    </Grid2>
+                    <Grid2 size={9}>
                       {this.state.Easting}
-                    </Grid>
-                    <Grid item xs={3}>
+                    </Grid2>
+                    <Grid2 size={3}>
                       <strong>Northing:</strong>
-                    </Grid>
-                    <Grid item xs={9}>
+                    </Grid2>
+                    <Grid2 size={9}>
                       {this.state.Northing}
-                    </Grid>
-                  </Grid>
+                    </Grid2>
+                  </Grid2>
 
                 </div>
               </CSSTransition>

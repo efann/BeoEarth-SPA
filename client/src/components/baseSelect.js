@@ -1,6 +1,6 @@
 /*
  * BeoEarth SPA
- * Copyright(c) 2009-2021, Beowurks
+ * Copyright(c) 2009-2026, Beowurks
  * Original Author: Eddie Fann
  * License: Eclipse Public License - v 2.0 (https://www.eclipse.org/org/documents/epl-2.0/EPL-2.0.html)
  *
@@ -69,9 +69,12 @@ class BaseSelect extends React.Component
           }));
 
           this.setState({selectOptions: loOptions});
-          this.setState({value: loOptions[0]});
 
-          Utils.setGeoCodeMap(this.props.id, this.state.value);
+          let lcOption = loOptions[0];
+          this.setState({value: lcOption});
+
+          // For some reason, you cannot get the value yet from the component state.
+          Utils.setGeoCodeMap(this.props.id, lcOption);
 
           this.setState({
             isLoaded: true,

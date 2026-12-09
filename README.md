@@ -2,12 +2,6 @@
 
 ### Setup for Linode Server
 #### Installations
-#### Setup Java 11
-* add-apt-repository ppa:openjdk-r/ppa \
-  _add the OpenJDK repository if not already done._
-* apt update
-* change-java-version 8
-* change-java-version 11
 
 #### Install Maven
 * apt purge maven*
@@ -22,10 +16,9 @@
 
 #### Install NPM
 _From https://github.com/nodesource/distributions/blob/master/README.md#debinstall_
-* curl -sL https://deb.nodesource.com/setup_15.x | sudo -E bash -
-* apt install -y nodejs
-* Update npm \
-  npm install -g npm@latest
+* curl -fsSL https://deb.nodesource.com/setup_26.x | sudo -E bash -
+* apt install -y nodejs\
+   _Install Node.js (includes npm)_
 
 #### Install Git
 * apt install git
@@ -69,3 +62,6 @@ GOOGLE_KEY_PROD="<value>"
 
 Then save and re-login.
 
+
+#### Test the Docker Container
+https://beoearth.fannenterprises.com/server/swagger-ui/index.html

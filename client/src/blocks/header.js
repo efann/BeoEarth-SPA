@@ -1,12 +1,12 @@
 /*
  * BeoEarth SPA
- * Copyright(c) 2009-2021, Beowurks
+ * Copyright(c) 2009-2026, Beowurks
  * Original Author: Eddie Fann
  * License: Eclipse Public License - v 2.0 (https://www.eclipse.org/org/documents/epl-2.0/EPL-2.0.html)
  *
  */
 
-import Grid from '@material-ui/core/Grid';
+import Grid2 from '@mui/material/Grid2';
 import React from 'react';
 import AppMenu from '../components/appMenu';
 
@@ -59,15 +59,15 @@ class Header extends React.Component
     return (
       <header id={this.HEADER_ID} className="fixed-top">
         <AppMenu/>
-        <Grid container>
-          <Grid item xs={8}>
+        <Grid2 container>
+          <Grid2 size={8}>
             <div id="block-header">
               <div>
                 <a href="/" onClick={this.handleClick}>BeoEarth</a>
               </div>
             </div>
-          </Grid>
-        </Grid>
+          </Grid2>
+        </Grid2>
         {this.state[this.SHOWLOGO] ? <LogoImage onClose={this.handleClose}/> : null}
       </header>
     );

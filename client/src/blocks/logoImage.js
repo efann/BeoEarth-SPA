@@ -1,6 +1,6 @@
 /*
  * BeoEarth SPA
- * Copyright(c) 2009-2021, Beowurks
+ * Copyright(c) 2009-2026, Beowurks
  * Original Author: Eddie Fann
  * License: Eclipse Public License - v 2.0 (https://www.eclipse.org/org/documents/epl-2.0/EPL-2.0.html)
  *
@@ -15,7 +15,7 @@ import 'react-awesome-lightbox/build/style.css';
 // ---------------------------------------------------------------------------------------------------------------------
 function LogoImage(toProps)
 {
-  let lcImage = 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/North_America_from_low_orbiting_satellite_Suomi_NPP.jpg/1024px-North_America_from_low_orbiting_satellite_Suomi_NPP.jpg';
+  let lcImage = 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/The_Blue_Marble%2C_AS17-148-22727.jpg/960px-The_Blue_Marble%2C_AS17-148-22727.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail';
   let lcTitle = 'The Blue Marble from https://en.wikipedia.org/wiki/The_Blue_Marble';
 
   return (

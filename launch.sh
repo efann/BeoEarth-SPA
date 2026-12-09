@@ -2,7 +2,7 @@
 
 #
 # BeoEarth SPA
-# Copyright(c) 2009-2021, Beowurks
+# Copyright(c) 2009-2026, Beowurks
 # Original Author: Eddie Fann
 # License: Eclipse Public License - v 2.0 (https://www.eclipse.org/org/documents/epl-2.0/EPL-2.0.html)
 #
@@ -44,7 +44,7 @@ declare -r APACHE_SITES_DIR="/etc/apache2/sites-available"
 
 # Apache files
 declare -r CONF_FILE_DEV="000-default.conf"
-declare -r CONF_FILE_PROD="beoearth-spa.com-le-ssl.conf"
+declare -r CONF_FILE_PROD="beoearth.fannenterprises.com-le-ssl.conf"
 declare -r CONF_FILE_TEST="fannenterprises.com-le-ssl.conf"
 
 declare -r VAR_FILES_DEV="/var/www/local/public_html/"
@@ -117,21 +117,19 @@ sed -i "s/\${POSTGRES_PASS}/${POSTGRES_PASS}/g" "${TEST_PROPERTIES}"
 sed -i "s/\${POSTGRES_PORT}/${POSTGRES_PORT}/g" "${TEST_PROPERTIES}"
 
 echo -e "Using ${CONF_FILE} to copy to ${APACHE_SITES_DIR}"
+echo -e "Skipping updating ${CONF_FILE} to ${APACHE_SITES_DIR}"
 
 APACHE_CONF="${APACHE_SITES_DIR}/${CONF_FILE}"
-sudo cp -v "./containers/apache/${CONF_FILE}" "${APACHE_CONF}"
+# No more overwriting the conf file for now.
+# sudo cp -v "./containers/apache/${CONF_FILE}" "${APACHE_CONF}"
 
-sudo sed -i "s/<host_ip_address>/${HOST_IP_FOR_APACHE}/g" "${APACHE_CONF}"
-sudo sed -i "s/<server_port>/${SERVER_PORT}/g" "${APACHE_CONF}"
+# sudo sed -i "s/<host_ip_address>/${HOST_IP_FOR_APACHE}/g" "${APACHE_CONF}"
+# sudo sed -i "s/<server_port>/${SERVER_PORT}/g" "${APACHE_CONF}"
 
-sudo a2dissite ${CONF_FILE}
-sudo a2ensite ${CONF_FILE}
+# sudo a2dissite ${CONF_FILE}
+# sudo a2ensite ${CONF_FILE}
 
-if [ ${PROD_MODE} = "true" ]; then
-  sudo a2dissite beoearth.com-le-ssl.conf
-fi
-
-sudo systemctl restart apache2
+# sudo systemctl restart apache2
 
 # ------------------------------------------------
 # Stop & remove all
@@ -205,7 +203,7 @@ echo "Removing ${VAR_FILES}*. . . ."
 # Read the comments below on the asterisk.
 sudo rm -rfv "${VAR_FILES}"*
 
-npm run build
+npm run build --verbose
 
 # Copy the files under build to the VAR_FILES folder
 echo "Running cp -R ${BUILD_FILES}/* ${VAR_FILES}. . . ."
