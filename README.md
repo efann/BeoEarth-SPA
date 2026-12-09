@@ -3,6 +3,12 @@
 ### Setup for Linode Server
 #### Installations
 
+#### Install Java
+Install Java JDK 11 by running the below command\
+change-java-version.sh 11\
+or\
+sudo apt install openjdk-11-jdk
+
 #### Install Maven
 * apt purge maven*
 * wget https://www-us.apache.org/dist/maven/maven-3/3.6.3/binaries/apache-maven-3.6.3-bin.tar.gz -P /tmp \
