@@ -24,14 +24,21 @@ export default function AppMenu()
         duration={0.4} rounded
       />
 
-      {/* Dropdown / Drawer Menu */}
-      {isOpen && (
-        <ul className="dropdown-menu">
-          <li><a href="/" onClick={() => setOpen(false)}>Home</a></li>
-          <li><a href="/about" onClick={() => setOpen(false)}>About</a></li>
-          <li><a href="/contact" onClick={() => setOpen(false)}>Contact</a></li>
-        </ul>
-      )}
+      <ul
+        className="dropdown-menu"
+        style={{
+          // Dropdown animation properties:
+          opacity: isOpen ? 1 : 0,
+          transform: isOpen ? 'translateY(0)' : 'translateY(-10px)',
+          pointerEvents: isOpen ? 'auto' : 'none',
+          transition: 'opacity 0.25s ease, transform 0.25s ease',
+        }}
+      >
+        <li><a href="/" onClick={() => setOpen(false)}>Home</a></li>
+        <li><a href="/about" onClick={() => setOpen(false)}>About</a></li>
+        <li><a href="/contact" onClick={() => setOpen(false)}>Contact</a></li>
+      </ul>
+
     </nav>
   );
 }
